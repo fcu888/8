@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美居系列鑑定案件會勘登記系統</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            
+            /* 各社區代表色 */
+            --yongsen-color: #18bc9c;
+            --yangsen-color: #16a085;
+            --qianli-color: #2980b9;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .portal-wrapper {
+            width: 100%;
+            max-width: 1000px;
+        }
+        .portal-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .portal-header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .portal-header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid #ccc;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* 指定邊框顏色 */
+        .card-yongsen { border-top-color: var(--yongsen-color); }
+        .card-yangsen { border-top-color: var(--yangsen-color); }
+        .card-qianli { border-top-color: var(--qianli-color); }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        .info-list {
+            list-style: none;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .info-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .info-list li::before {
+            content: "•";
+            color: #7f8c8d;
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: 2px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            background-color: #eef2f7;
+            color: #555;
+            align-self: flex-start;
+            margin-bottom: 15px;
+        }
+        .card-yongsen .badge { color: var(--yongsen-color); background-color: rgba(24, 188, 156, 0.1); }
+        .card-yangsen .badge { color: var(--yangsen-color); background-color: rgba(22, 160, 133, 0.1); }
+        .card-qianli .badge { color: var(--qianli-color); background-color: rgba(41, 128, 185, 0.1); }
+
+        .btn-enter {
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        .card-yongsen .btn-enter { background-color: var(--yongsen-color); }
+        .card-yongsen .btn-enter:hover { background-color: #128f76; }
+        
+        .card-yangsen .btn-enter { background-color: var(--yangsen-color); }
+        .card-yangsen .btn-enter:hover { background-color: #117a65; }
+        
+        .card-qianli .btn-enter { background-color: var(--qianli-color); }
+        .card-qianli .btn-enter:hover { background-color: #21618c; }
+
+        .footer-text {
+            text-align: center;
+            font-size: 13px;
+            color: #95a5a6;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="portal-wrapper">
+    <div class="portal-header">
+        <h1>鑑定案件會勘登記管理系統</h1>
+        <p>請選擇欲進行資料登錄或匯出的社區案件</p>
+    </div>
+
+    <div class="grid-container">
+        <!-- 美居詠森 卡片 -->
+        <a href="yongsen.html" class="project-card card-yongsen">
+            <div>
+                <span class="badge">總計 110 筆門牌</span>
+                <div class="card-title">美居詠森</div>
+                <ul class="info-list">
+                    <li><strong>座落：</strong>苗栗縣頭份市公北二路</li>
+                    <li><strong>日期：</strong>民國115年7月9日</li>
+                    <li><strong>技師：</strong>許庭偉 技師</li>
+                </ul>
+            </div>
+            <div class="btn-enter">進入登記系統 →</div>
+        </a>
+
+        <!-- 美居仰森 卡片 -->
+        <a href="yangsen.html" class="project-card card-yangsen">
+            <div>
+                <span class="badge">總計 56 筆門牌</span>
+                <div class="card-title">美居仰森</div>
+                <ul class="info-list">
+                    <li><strong>座落：</strong>苗栗縣頭份市公北二路</li>
+                    <li><strong>日期：</strong>待排定時間</li>
+                    <li><strong>技師：</strong>許庭偉 技師</li>
+                </ul>
+            </div>
+            <div class="btn-enter">進入登記系統 →</div>
+        </a>
+
+        <!-- 美居謙里 卡片 -->
+        <a href="qianli.html" class="project-card card-qianli">
+            <div>
+                <span class="badge">總計 206 筆門牌</span>
+                <div class="card-title">美居謙里</div>
+                <ul class="info-list">
+                    <li><strong>座落：</strong>公北一路 / 公園五街</li>
+                    <li><strong>日期：</strong>待排定時間</li>
+                    <li><strong>技師：</strong>許庭偉 技師</li>
+                </ul>
+            </div>
+            <div class="btn-enter">進入登記系統 →</div>
+        </a>
+    </div>
+
+    <div class="footer-text">
+        主辦單位：社團法人臺中市土木技師公會 ｜ 申請單位：上德開發股份有限公司
+    </div>
+</div>
+
+</body>
+</html>

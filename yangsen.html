@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美居仰森會勘住戶登記系統</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #16a085;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+        .info-box {
+            background: #eef2f7;
+            padding: 15px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        select, input[type="text"], input[type="datetime-local"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        .btn-submit:hover { background-color: #117a65; }
+        .btn-export {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-export:hover { background-color: #1a252f; }
+        
+        /* 歷史紀錄表格 */
+        .history-section {
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>美居仰森鑑定案件會勘登記</h1>
+    
+    <div class="info-box">
+        <strong>會勘資訊：</strong><br>
+        • 標的物名稱：美居仰森 大樓社區<br>
+        • 標的物座落：苗栗縣頭份市後庄里公北二路 / 公園三街<br>
+        • 申請單位：上德開發股份有限公司<br>
+        • 負責土木技師：許庭偉 技師
+    </div>
+
+    <!-- 登記表單 -->
+    <form id="registrationForm">
+        <div class="form-group">
+            <label for="addressSelect">選擇住戶地址 (共56筆正確門牌)</label>
+            <select id="addressSelect" required>
+                <option value="">-- 請選擇勘查地址 --</option>
+                <optgroup label="公北二路 101 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號1F">101號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號2F">101號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號3F">101號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號4F">101號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號5F">101號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號6F">101號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號7F">101號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號8F">101號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號9F">101號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號10F">101號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號11F">101號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號12F">101號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號13F">101號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路101號14F">101號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 103 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號1F">103號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號2F">103號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號3F">103號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號4F">103號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號5F">103號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號6F">103號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號7F">103號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號8F">103號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號9F">103號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號10F">103號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號11F">103號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號12F">103號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號13F">103號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路103號14F">103號 14F</option>
+                </optgroup>
+                <optgroup label="公園三街 56 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號1F">56號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號2F">56號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號3F">56號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號4F">56號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號5F">56號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號6F">56號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號7F">56號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號8F">56號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號9F">56號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號10F">56號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號11F">56號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號12F">56號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號13F">56號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街56號14F">56號 14F</option>
+                </optgroup>
+                <optgroup label="公園三街 58 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號1F(美居仰森管委會)">58號 1F (美居仰森管委會)</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號2F">58號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號3F">58號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號4F">58號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號5F">58號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號6F">58號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號7F">58號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號8F">58號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號9F">58號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號10F">58號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號11F">58號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號12F">58號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號13F">58號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公園三街58號14F">58號 14F</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="residentName">住戶姓名 / 代理人</label>
+            <input type="text" id="residentName" placeholder="請輸入姓名" required>
+        </div>
+
+        <div class="form-group">
+            <label for="regDateTime">登記會勘時間</label>
+            <input type="datetime-local" id="regDateTime" required>
+        </div>
+
+        <div class="form-group">
+            <label for="note">備註事項</label>
+            <input type="text" id="note" placeholder="例如：無法配合時間、需調整至下午、無人應門等">
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">確認登記</button>
+            <button type="button" class="btn-export" onclick="exportToCSV()">匯出 CSV 成果表</button>
+        </div>
+    </form>
+
+    <!-- 登記紀錄顯示 -->
+    <div class="history-section">
+        <h2>已登記紀錄</h2>
+        <div style="overflow-x: auto;">
+            <table id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>地址</th>
+                        <th>姓名</th>
+                        <th>登記時間</th>
+                        <th>備註</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 由 JS 動態產出 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 自動帶入當前時間
+    window.addEventListener('load', () => {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('regDateTime').value = now.toISOString().slice(0,16);
+        loadRecords();
+    });
+
+    const form = document.getElementById('registrationForm');
+    let records = [];
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const record = {
+            address: document.getElementById('addressSelect').value,
+            name: document.getElementById('residentName').value,
+            datetime: document.getElementById('regDateTime').value.replace('T', ' '),
+            note: document.getElementById('note').value || '無'
+        };
+
+        records.push(record);
+        saveRecords();
+        updateTable();
+        
+        // 重置姓名與備註欄位，保留地址以便下一筆選擇
+        document.getElementById('residentName').value = '';
+        document.getElementById('note').value = '';
+        document.getElementById('addressSelect').value = '';
+        alert('登記成功！');
+    });
+
+    function updateTable() {
+        const tbody = document.querySelector('#recordsTable tbody');
+        tbody.innerHTML = '';
+        
+        records.forEach(r => {
+            const row = `<tr>
+                <td>${r.address}</td>
+                <td>${r.name}</td>
+                <td>${r.datetime}</td>
+                <td>${r.note}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+    }
+
+    function saveRecords() {
+        localStorage.setItem('yangsenSurveyRecordsFinal', JSON.stringify(records));
+    }
+
+    function loadRecords() {
+        const stored = localStorage.getItem('yangsenSurveyRecordsFinal');
+        if (stored) {
+            records = JSON.parse(stored);
+            updateTable();
+        }
+    }
+
+    function exportToCSV() {
+        if (records.length === 0) {
+            alert('目前尚無登記資料可匯出！');
+            return;
+        }
+
+        let csvContent = "\uFEFF"; 
+        csvContent += "地址,姓名,鑑定/登記日期時間,備註\n";
+
+        records.forEach(r => {
+            csvContent += `"${r.address}","${r.name}","${r.datetime}","${r.note}"\n`;
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `美居仰森會勘登記表_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>

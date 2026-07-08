@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美居謙里會勘住戶登記系統</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #2980b9;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+        .info-box {
+            background: #eef2f7;
+            padding: 15px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        select, input[type="text"], input[type="datetime-local"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        .btn-submit:hover { background-color: #21618c; }
+        .btn-export {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-export:hover { background-color: #1a252f; }
+        
+        /* 歷史紀錄表格 */
+        .history-section {
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>美居謙里鑑定案件會勘登記</h1>
+    
+    <div class="info-box">
+        <strong>會勘資訊：</strong><br>
+        • 標的物名稱：美居謙里 大樓社區<br>
+        • 標的物座落：苗栗縣頭份市後庄里公北一路 / 公園五街<br>
+        • 申請單位：上德開發股份有限公司<br>
+        • 負責土木技師：許庭偉 技師
+    </div>
+
+    <form id="registrationForm">
+        <div class="form-group">
+            <label for="addressSelect">選擇住戶地址 (共206筆正確門牌)</label>
+            <select id="addressSelect" required>
+                <option value="">-- 請選擇勘查地址 --</option>
+                <optgroup label="公北一路 88 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號2F">88號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號3F">88號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號4F">88號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號5F">88號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號6F">88號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號7F">88號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號8F">88號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號9F">88號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號10F">88號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號11F">88號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號12F">88號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號13F">88號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號14F">88號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號15F">88號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號16F">88號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號17F">88號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路88號18F">88號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 90 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號2F">90號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號3F">90號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號4F">90號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號5F">90號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號6F">90號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號7F">90號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號8F">90號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號9F">90號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號10F">90號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號11F">90號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號12F">90號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號13F">90號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號14F">90號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號15F">90號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號16F">90號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號17F">90號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路90號18F">90號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 92 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號2F">92號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號3F">92號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號4F">92號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號5F">92號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號6F">92號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號7F">92號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號8F">92號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號9F">92號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號10F">92號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號11F">92號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號12F">92號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號13F">92號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號14F">92號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號15F">92號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號16F">92號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號17F">92號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路92號18F">92號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 96 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號2F">96號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號3F">96號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號4F">96號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號5F">96號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號6F">96號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號7F">96號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號8F">96號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號9F">96號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號10F">96號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號11F">96號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號12F">96號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號13F">96號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號14F">96號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號15F">96號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號16F">96號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號17F">96號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路96號18F">96號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 98 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號1F">98號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號2F">98號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號3F">98號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號4F">98號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號5F">98號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號6F">98號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號7F">98號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號8F">98號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號9F">98號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號10F">98號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號11F">98號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號12F">98號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號13F">98號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號14F">98號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號15F">98號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號16F">98號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號17F">98號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路98號18F">98號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 100 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號3F">100號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號4F">100號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號5F">100號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號6F">100號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號7F">100號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號8F">100號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號9F">100號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號10F">100號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號11F">100號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號12F">100號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號13F">100號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號14F">100號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號15F">100號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號16F">100號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號17F">100號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路100號18F">100號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 102 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路102號1F(美居謙里管委會)">102號 1F(美居謙里管委會)</option>
+                </optgroup>
+                <optgroup label="公北一路 106 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號1F">106號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號2F">106號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號3F">106號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號4F">106號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號5F">106號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號6F">106號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號7F">106號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號8F">106號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號9F">106號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號10F">106號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號11F">106號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號12F">106號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號13F">106號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號14F">106號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號15F">106號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號16F">106號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號17F">106號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路106號18F">106號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 108 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號1F">108號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號2F">108號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號3F">108號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號4F">108號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號5F">108號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號6F">108號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號7F">108號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號8F">108號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號9F">108號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號10F">108號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號11F">108號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號12F">108號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號13F">108號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號14F">108號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號15F">108號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號16F">108號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號17F">108號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路108號18F">108號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 110 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號3F">110號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號4F">110號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號5F">110號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號6F">110號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號7F">110號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號8F">110號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號9F">110號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號10F">110號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號11F">110號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號12F">110號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號13F">110號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號14F">110號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號15F">110號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號16F">110號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號17F">110號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路110號18F">110號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 112 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號3F">112號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號4F">112號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號5F">112號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號6F">112號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號7F">112號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號8F">112號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號9F">112號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號10F">112號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號11F">112號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號12F">112號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號13F">112號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號14F">112號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號15F">112號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號16F">112號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號17F">112號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路112號18F">112號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 116 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號2F">116號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號3F">116號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號4F">116號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號5F">116號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號6F">116號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號7F">116號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號8F">116號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號9F">116號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號10F">116號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號11F">116號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號12F">116號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號13F">116號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號14F">116號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號15F">116號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號16F">116號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號17F">116號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路116號18F">116號 18F</option>
+                </optgroup>
+                <optgroup label="公北一路 118 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號3F">118號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號4F">118號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號5F">118號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號6F">118號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號7F">118號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號8F">118號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號9F">118號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號10F">118號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號11F">118號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號12F">118號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號13F">118號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號14F">118號 14F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號15F">118號 15F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號16F">118號 16F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號17F">118號 17F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北一路118號18F">118號 18F</option>
+                </optgroup>
+                <optgroup label="公園五街 58 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公園五街58號">公園五街 58號</option>
+                </optgroup>
+                <optgroup label="公園五街 60 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公園五街60號">公園五街 60號</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="residentName">住戶姓名 / 代理人</label>
+            <input type="text" id="residentName" placeholder="請輸入姓名" required>
+        </div>
+
+        <div class="form-group">
+            <label for="regDateTime">登記會勘時間</label>
+            <input type="datetime-local" id="regDateTime" required>
+        </div>
+
+        <div class="form-group">
+            <label for="note">備註事項</label>
+            <input type="text" id="note" placeholder="例如：無法配合時間、需調整至下午、無人應門等">
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">確認登記</button>
+            <button type="button" class="btn-export" onclick="exportToCSV()">匯出 CSV 成果表</button>
+        </div>
+    </form>
+
+    <div class="history-section">
+        <h2>已登記紀錄</h2>
+        <div style="overflow-x: auto;">
+            <table id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>地址</th>
+                        <th>姓名</th>
+                        <th>登記時間</th>
+                        <th>備註</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 自動帶入當前時間
+    window.addEventListener('load', () => {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('regDateTime').value = now.toISOString().slice(0,16);
+        loadRecords();
+    });
+
+    const form = document.getElementById('registrationForm');
+    let records = [];
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const record = {
+            address: document.getElementById('addressSelect').value,
+            name: document.getElementById('residentName').value,
+            datetime: document.getElementById('regDateTime').value.replace('T', ' '),
+            note: document.getElementById('note').value || '無'
+        };
+
+        records.push(record);
+        saveRecords();
+        updateTable();
+        
+        document.getElementById('residentName').value = '';
+        document.getElementById('note').value = '';
+        document.getElementById('addressSelect').value = '';
+        alert('登記成功！');
+    });
+
+    function updateTable() {
+        const tbody = document.querySelector('#recordsTable tbody');
+        tbody.innerHTML = '';
+        
+        records.forEach(r => {
+            const row = `<tr>
+                <td>${r.address}</td>
+                <td>${r.name}</td>
+                <td>${r.datetime}</td>
+                <td>${r.note}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+    }
+
+    function saveRecords() {
+        localStorage.setItem('qianliSurveyRecordsV3', JSON.stringify(records));
+    }
+
+    function loadRecords() {
+        const stored = localStorage.getItem('qianliSurveyRecordsV3');
+        if (stored) {
+            records = JSON.parse(stored);
+            updateTable();
+        }
+    }
+
+    function exportToCSV() {
+        if (records.length === 0) {
+            alert('目前尚無登記資料可匯出！');
+            return;
+        }
+
+        let csvContent = "\uFEFF"; 
+        csvContent += "地址,姓名,鑑定/登記日期時間,備註\n";
+
+        records.forEach(r => {
+            csvContent += `"${r.address}","${r.name}","${r.datetime}","${r.note}"\n`;
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `美居謙里會勘登記表_206筆_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>

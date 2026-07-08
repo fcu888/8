@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美居詠森會勘住戶登記系統</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #18bc9c;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+        .info-box {
+            background: #eef2f7;
+            padding: 15px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        select, input[type="text"], input[type="datetime-local"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        .btn-submit:hover { background-color: #128f76; }
+        .btn-export {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-export:hover { background-color: #1a252f; }
+        
+        /* 歷史紀錄表格 */
+        .history-section {
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>美居詠森鑑定案件會勘登記</h1>
+    
+    <div class="info-box">
+        <strong>會勘資訊：</strong><br>
+        • 申請單位：上德開發股份有限公司<br>
+        • 標的物座落：苗栗縣頭份市<br>
+        • 預定會勘日期：民國115年7月9日 上午 10:00 起<br>
+        • 負責土木技師：許庭偉 技師
+		• 聯絡人:陳先生0937779295
+    </div>
+
+    <!-- 登記表單 -->
+    <form id="registrationForm">
+        <div class="form-group">
+            <label for="addressSelect">選擇住戶地址 (公北二路)</label>
+            <select id="addressSelect" required>
+                <option value="">-- 請選擇地址 (共110筆) --</option>
+                <optgroup label="公北二路 85 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號2F">85號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號3F">85號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號4F">85號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號5F">85號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號6F">85號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號7F">85號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號8F">85號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號9F">85號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號10F">85號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號11F">85號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號12F">85號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號13F">85號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路85號14F">85號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 87 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號1F">87號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號2F">87號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號3F">87號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號4F">87號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號5F">87號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號6F">87號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號7F">87號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號8F">87號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號9F">87號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號10F">87號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號11F">87號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號12F">87號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號13F">87號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路87號14F">87號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 89 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號1F">89號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號2F">89號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號3F">89號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號4F">89號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號5F">89號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號6F">89號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號7F">89號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號8F">89號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號9F">89號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號10F">89號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號11F">89號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號12F">89號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號13F">89號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路89號14F">89號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 91 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號1F">91號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號2F">91號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號3F">91號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號4F">91號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號5F">91號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號6F">91號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號7F">91號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號8F">91號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號9F">91號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號10F">91號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號11F">91號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號12F">91號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號13F">91號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路91號14F">91號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 93 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號1F">93號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號2F">93號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號3F">93號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號4F">93號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號5F">93號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號6F">93號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號7F">93號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號8F">93號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號9F">93號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號10F">93號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號11F">93號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號12F">93號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號13F">93號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路93號14F">93號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 95 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號1F">95號 1F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號2F">95號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號3F">95號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號4F">95號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號5F">95號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號6F">95號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號7F">95號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號8F">95號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號9F">95號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號10F">95號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號11F">95號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號12F">95號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號13F">95號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路95號14F">95號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 97 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號1F(美居詠森管委會)">97號 1F (管委會)</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號2F">97號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號3F">97號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號4F">97號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號5F">97號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號6F">97號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號7F">97號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號8F">97號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號9F">97號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號10F">97號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號11F">97號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號12F">97號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號13F">97號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路97號14F">97號 14F</option>
+                </optgroup>
+                <optgroup label="公北二路 99 號">
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號2F">99號 2F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號3F">99號 3F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號4F">99號 4F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號5F">99號 5F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二row99號6F">99號 6F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號7F">99號 7F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號8F">99號 8F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號9F">99號 9F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號10F">99號 10F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號11F">99號 11F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號12F">99號 12F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號13F">99號 13F</option>
+                    <option value="苗栗縣頭份市後庄里21鄰公北二路99號14F">99號 14F</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="residentName">住戶姓名 / 代理人</label>
+            <input type="text" id="residentName" placeholder="請輸入姓名" required>
+        </div>
+
+        <div class="form-group">
+            <label for="regDateTime">登記會勘時間</label>
+            <input type="datetime-local" id="regDateTime" required>
+        </div>
+
+        <div class="form-group">
+            <label for="note">備註事項</label>
+            <input type="text" id="note" placeholder="例如：無法配合時間、需調整至下午、無人應門等">
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">確認登記</button>
+            <button type="button" class="btn-export" onclick="exportToCSV()">匯出 CSV 成果表</button>
+        </div>
+    </form>
+
+    <!-- 登記紀錄顯示 -->
+    <div class="history-section">
+        <h2>已登記紀錄</h2>
+        <div style="overflow-x: auto;">
+            <table id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>地址</th>
+                        <th>姓名</th>
+                        <th>登記時間</th>
+                        <th>備註</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 這裡會由 JS 動態產出 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 自動帶入當前時間
+    window.addEventListener('load', () => {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('regDateTime').value = now.toISOString().slice(0,16);
+        loadRecords();
+    });
+
+    const form = document.getElementById('registrationForm');
+    let records = [];
+
+    // 提交表單處理
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const record = {
+            address: document.getElementById('addressSelect').value,
+            name: document.getElementById('residentName').value,
+            datetime: document.getElementById('regDateTime').value.replace('T', ' '),
+            note: document.getElementById('note').value || '無'
+        };
+
+        records.push(record);
+        saveRecords();
+        updateTable();
+        
+        // 重置表單（保留時間）
+        document.getElementById('residentName').value = '';
+        document.getElementById('note').value = '';
+        document.getElementById('addressSelect').value = '';
+        alert('登記成功！');
+    });
+
+    // 更新表格顯示
+    function updateTable() {
+        const tbody = document.querySelector('#recordsTable tbody');
+        tbody.innerHTML = '';
+        
+        records.forEach(r => {
+            const row = `<tr>
+                <td>${r.address}</td>
+                <td>${r.name}</td>
+                <td>${r.datetime}</td>
+                <td>${r.note}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // 儲存至瀏覽器本地空間（防重整消失）
+    function saveRecords() {
+        localStorage.setItem('surveyRecords', JSON.stringify(records));
+    }
+
+    function loadRecords() {
+        const stored = localStorage.getItem('surveyRecords');
+        if (stored) {
+            records = JSON.parse(stored);
+            updateTable();
+        }
+    }
+
+    // 匯出成 Excel 可開的 CSV 檔
+    function exportToCSV() {
+        if (records.length === 0) {
+            alert('目前尚無登記資料可匯出！');
+            return;
+        }
+
+        let csvContent = "\uFEFF"; // 加入 BOM 避免 Excel 開啟亂碼
+        csvContent += "地址,姓名,鑑定/登記日期時間,備註\n";
+
+        records.forEach(r => {
+            csvContent += `"${r.address}","${r.name}","${r.datetime}","${r.note}"\n`;
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `美居詠森會勘登記表_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
